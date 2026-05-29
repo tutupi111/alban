@@ -1,0 +1,44 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --safe-top: env(safe-area-inset-top, 0px);
+  --safe-bottom: env(safe-area-inset-bottom, 0px);
+  --safe-left: env(safe-area-inset-left, 0px);
+  --safe-right: env(safe-area-inset-right, 0px);
+}
+
+body {
+  @apply bg-stone-50 text-stone-800 antialiased;
+  font-size: 16px;
+  padding-left: var(--safe-left);
+  padding-right: var(--safe-right);
+}
+
+@media (max-width: 640px) {
+  body { font-size: 17px; }
+}
+
+@layer utilities {
+  .pt-safe-top {
+    padding-top: var(--safe-top);
+  }
+
+  .pb-safe-bottom {
+    padding-bottom: var(--safe-bottom);
+  }
+
+  .pb-safe-nav {
+    padding-bottom: calc(5rem + var(--safe-bottom));
+  }
+
+  .scrollbar-hide {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+
+  .scrollbar-hide::-webkit-scrollbar {
+    display: none;
+  }
+}
